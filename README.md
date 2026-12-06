@@ -139,6 +139,9 @@ docker compose logs -f updater
   or remove it with `docker compose rm -sf updater`. Do this before manual changes.
 - The updater mounts the project directory at the same absolute path as on the host (`GATEWAY_DIR`,
   defaulting to the directory you ran compose from). Set `GATEWAY_DIR` in `.env` if you start compose from elsewhere.
+- A release that fails is remembered (in the `updater-state` volume) and not tried again, even after a
+  restart. If the updater is stopped mid-update (a reboot, say), it finishes the job when it starts again:
+  it keeps the update if the router is healthy, and rolls back if it isn't.
 - Only `router` and `ui` are updated; changes to `docker-compose.yml` itself still need a manual `git pull`.
 - The database is **not** backed up automatically before updates, so run a backup yourself (see Data)
   if a release changes the schema.
