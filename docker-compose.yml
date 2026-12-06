@@ -94,7 +94,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${GATEWAY_DIR:-${PWD}}:${GATEWAY_DIR:-${PWD}}
       - ./updater/update.sh:/updater/update.sh:ro
+      - updater-state:/var/lib/updater   # failed releases and an in-progress update, kept across restarts
 
 volumes:
   router-data:
+  updater-state:
   ollama-models:
